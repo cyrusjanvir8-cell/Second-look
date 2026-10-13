@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Second Look</title>
 <style>
-:root{--ink:#14183a;--mute:#5d6486;--pri:#1b3a9b;--good:#1f9d6b;--mid:#d39b1f;--bad:#d1495b;--glass:rgba(255,255,255,.42);--glass2:rgba(255,255,255,.62);--edge:rgba(255,255,255,.75);--shade:rgba(40,60,140,.18);--bg1:#cfe0ff;--bg2:#e6d9ff;--bg3:#ffe0ec;--field:rgba(255,255,255,.5);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--ink:#14183a;--mute:#5d6486;--pri:#1b3a9b;--good:#1f9d6b;--mid:#d39b1f;--bad:#d1495b;--glass:rgba(255,255,255,.42);--glass2:rgba(255,255,255,.62);--edge:rgba(255,255,255,.75);--shade:rgba(40,60,140,.18);--bg1:#cfe0ff;--bg2:#e6d9ff;--bg3:#ffe0ec;--field:rgba(255,255,255,.5);box-sizing:border-box;padding-top:var(--sat,env(safe-area-inset-top,0px));padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef0ff;--mute:#a4abd4;--pri:#8fa8ff;--glass:rgba(40,48,100,.38);--glass2:rgba(70,80,150,.5);--edge:rgba(255,255,255,.22);--shade:rgba(0,0,0,.4);--bg1:#0c1330;--bg2:#1a1245;--bg3:#2a0f3a;--field:rgba(255,255,255,.08)}}
 :root[data-theme="dark"]{--ink:#eef0ff;--mute:#a4abd4;--pri:#8fa8ff;--glass:rgba(40,48,100,.38);--glass2:rgba(70,80,150,.5);--edge:rgba(255,255,255,.22);--shade:rgba(0,0,0,.4);--bg1:#0c1330;--bg2:#1a1245;--bg3:#2a0f3a;--field:rgba(255,255,255,.08)}
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-html{overscroll-behavior:none;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg1)}
+html{overscroll-behavior:none;scroll-padding-top:var(--sat,env(safe-area-inset-top,0px));background:var(--bg1)}
 body{margin:0;color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",system-ui,"Segoe UI",sans-serif;min-height:100vh;position:relative}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 15% 8%,#7fa4ff88,transparent 70%),radial-gradient(50% 40% at 90% 30%,#c79bff77,transparent 70%),radial-gradient(60% 45% at 30% 95%,#ffa6c877,transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));transform:translateZ(0);pointer-events:none}
 .glass{background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--edge);box-shadow:0 4px 14px var(--shade),inset 0 1px 0 rgba(255,255,255,.55)}
 .app{max-width:520px;margin:0 auto;padding:12px 14px 120px}
-header{contain:layout paint;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:26px;margin-bottom:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5}
+header{contain:layout paint;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:26px;margin-bottom:16px;position:sticky;top:calc(var(--sat,env(safe-area-inset-top,0px)) + 8px);z-index:5}
 .logo{width:46px;height:46px;border-radius:11px;display:block;flex:none;box-shadow:0 4px 12px rgba(20,40,130,.35)}
 header div{min-width:0}h1{font-size:19px;margin:0;line-height:1.15;letter-spacing:-.01em}header small{color:var(--mute);font-size:13px}
 h2{font-size:17px;margin:18px 4px 8px}
@@ -33,7 +33,7 @@ input[type=range]{width:100%;accent-color:var(--pri)}
 .pill.due{background:var(--mid);color:#fff;border-color:transparent}
 .mute{color:var(--mute);font-size:14px}
 .opts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;justify-content:center;z-index:10;pointer-events:none}
+nav{position:fixed;left:0;right:0;bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 14px);display:flex;justify-content:center;z-index:10;pointer-events:none}
 nav div{display:flex;width:calc(100% - 32px);max-width:420px;padding:6px;border-radius:99px;gap:4px;pointer-events:auto;background:var(--glass2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--edge);box-shadow:0 6px 20px var(--shade),inset 0 1px 0 rgba(255,255,255,.6);transform:translateZ(0)}
 nav button{flex:1;position:relative;z-index:1;background:none;border:0;color:var(--mute);padding:9px 4px;font:inherit;font-size:12px;border-radius:99px;cursor:pointer;line-height:1.2;transition:color .25s,font-weight .25s;-webkit-user-select:none;user-select:none}
 nav button.on{color:var(--pri);font-weight:700}
@@ -47,12 +47,12 @@ nav button.on{color:var(--pri);font-weight:700}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
 
-#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px);background:radial-gradient(60% 40% at 15% 8%,#7fa4ff88,transparent 70%),radial-gradient(50% 40% at 90% 30%,#c79bff77,transparent 70%),radial-gradient(60% 45% at 30% 95%,#ffa6c877,transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1);cursor:pointer}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sat,env(safe-area-inset-top,0px)) 20px var(--sab,env(safe-area-inset-bottom,0px));background:radial-gradient(60% 40% at 15% 8%,#7fa4ff88,transparent 70%),radial-gradient(50% 40% at 90% 30%,#c79bff77,transparent 70%),radial-gradient(60% 45% at 30% 95%,#ffa6c877,transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1);cursor:pointer}
 #splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
 #splash svg{width:min(52vw,210px);height:auto;overflow:visible;filter:drop-shadow(0 18px 30px rgba(20,40,140,.35))}
 #splash .glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(110,150,255,.45),transparent 65%);opacity:0;animation:glow 1.6s ease-out 2.6s both;pointer-events:none}
 #splash .tag{margin:30px 0 0;font-size:21px;font-weight:600;letter-spacing:.01em;color:var(--ink);text-align:center;opacity:0;animation:tagIn .8s cubic-bezier(.22,1,.36,1) 3.4s both}
-#splash .skip{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);font-size:12px;color:var(--mute);opacity:0;animation:tagIn .6s ease 1.2s both}
+#splash .skip{position:absolute;bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 26px);font-size:12px;color:var(--mute);opacity:0;animation:tagIn .6s ease 1.2s both}
 .s-box,.s-eye,.s-ring,.s-in,.s-arrow{transform-box:fill-box;transform-origin:center}
 .s-box{animation:boxIn .8s cubic-bezier(.3,1.35,.5,1) .15s both}
 .s-eye{animation:eyeOpen .85s cubic-bezier(.3,1.25,.4,1) .9s both}
@@ -70,6 +70,21 @@ nav button.on{color:var(--pri);font-weight:700}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 #main{contain:layout style}
 .card,.btn,.pill{will-change:auto}
+
+#sheet{position:fixed;inset:0;z-index:60}
+#sheet .sh-bg{position:absolute;inset:0;background:rgba(6,8,28,.5)}
+#sheet .sh{position:absolute;left:14px;right:14px;max-width:492px;margin:0 auto;bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 16px);border-radius:30px;padding:20px 18px 16px;background:linear-gradient(180deg,var(--glass2),var(--glass)),var(--bg2);border:1px solid var(--edge);box-shadow:0 14px 40px var(--shade),inset 0 1px 0 rgba(255,255,255,.6);will-change:transform,opacity}
+.sh .em{font-size:30px;line-height:1}
+.sh h3{margin:8px 0 4px;font-size:20px;letter-spacing:-.01em}
+.sh p{margin:0 0 10px;color:var(--mute)}
+.sh .next{background:var(--field);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;margin:10px 0 2px;font-size:15px}
+.sh .next b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pri);margin-bottom:4px}
+.tip{margin-top:8px;font-size:13px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 92px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--bg2);border:1px solid var(--edge);box-shadow:0 8px 24px var(--shade);padding:11px 18px;border-radius:99px;z-index:20;font-size:14px;max-width:90vw;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:none;border:0;color:var(--pri);font:inherit;font-weight:700;margin-left:10px}
+.bd{display:inline-block;min-width:16px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;line-height:16px}
+a.del{color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -96,15 +111,17 @@ nav button.on{color:var(--pri);font-weight:700}
 </header>
 <main id="main"></main>
 </div>
+<div id="toast"></div>
 <nav><div id="bar"><i id="ind"></i>
 <button data-t="log">✏️<br>Log</button>
 <button data-t="checkins">🔔<br>Check-ins</button>
 <button data-t="insights">📊<br>Insights</button>
+<button data-t="settings">⚙️<br>Settings</button>
 </div></nav>
 <script>
 var KEY="secondlook-v1",DAY=864e5,CATS=["Money","Career","People","Health","Other"];
-var S={items:[],tab:"log"};
-function load(){try{var r=localStorage.getItem(KEY);if(r)S.items=JSON.parse(r)||[]}catch(e){}}
+var S={items:[],tab:"log",early:{},rem:false};
+function load(){try{var r=localStorage.getItem(KEY);if(r)S.items=JSON.parse(r)||[];S.rem=localStorage.getItem("sl-rem")==="1"}catch(e){}S.items.forEach(function(d){if(d.stage==null)d.stage=d.outcome?1:0})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S.items))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function score(o){return o==="good"?1:o==="mixed"?.5:0}
@@ -113,46 +130,162 @@ function $(id){return document.getElementById(id)}
 
 function render(){
  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===S.tab)});
- placeInd();$("main").innerHTML=S.tab==="log"?viewLog():S.tab==="checkins"?viewCheck():viewInsights();
- if(S.tab==="log"){var r=$("conf");r.oninput=function(){$("cv").textContent=r.value+"%"}}
+ placeInd();$("main").innerHTML=S.tab==="log"?viewLog():S.tab==="checkins"?viewCheck():S.tab==="settings"?viewSettings():viewInsights();
+ var n=dueCount();document.querySelector('#bar button[data-t="checkins"]').innerHTML="🔔<br>Check-ins"+(n?' <b class="bd">'+n+'</b>':"");
+ if(S.tab==="log"){var r=$("conf");r.oninput=function(){$("cv").textContent=r.value+"%";catHint()};catHint()}
 }
 function viewLog(){
  var opts=CATS.map(function(c){return"<option>"+c+"</option>"}).join("");
  return '<div class="card"><h2 style="margin-top:0">New decision</h2>'+
  '<label>What are you deciding?</label><input type="text" id="t" placeholder="e.g. Accept the new job offer">'+
  '<label>Why this choice?</label><textarea id="w" placeholder="Your reasoning in a sentence or two"></textarea>'+
- '<label>Category</label><select id="c">'+opts+'</select>'+
+ '<label>Category</label><select id="c" onchange="catHint()">'+opts+'</select><div id="hint" class="tip"></div>'+
  '<label>How confident are you it\'ll turn out well? <b id="cv">70%</b></label><input type="range" id="conf" min="0" max="100" value="70">'+
  '<button class="btn" onclick="add()">Save decision</button></div>'+
- '<p class="mute">'+S.items.length+' decision'+(S.items.length===1?"":"s")+' logged. First check-in is due after 7 days.</p>'+
- '<div class="row"><button class="btn sm ghost" onclick="sample()">Load sample data</button><button class="btn sm ghost" onclick="reset()">Clear all</button></div>';
+ '<p class="mute">'+S.items.length+' decision'+(S.items.length===1?"":"s")+' logged. You\'ll look back after 1 week, 1 month and 6 months.</p>';
 }
 function add(){
- var t=$("t").value.trim();if(!t){$("t").focus();return}
- S.items.unshift({id:Date.now(),title:t,why:$("w").value.trim(),cat:$("c").value,conf:+$("conf").value,created:Date.now(),outcome:null});
- save();S.tab="checkins";render();
+ var t=$("t").value.trim();if(!t){$("t").focus();toast("Add what you're deciding first");return}
+ var d={id:Date.now(),title:t,why:$("w").value.trim(),cat:$("c").value,conf:+$("conf").value,created:Date.now(),outcome:null,stage:0};
+ S.items.unshift(d);save();sched(d);S.tab="checkins";render();
+ try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+ toast("Saved. First look in 1 week");
 }
-function viewCheck(){
- var open=S.items.filter(function(d){return!d.outcome});
- var done=S.items.filter(function(d){return d.outcome});
- var h="<h2 style='margin-top:4px'>Waiting for a second look</h2>";
- if(!open.length)h+='<div class="empty">Nothing pending. Log a decision to get started.</div>';
- open.slice(0,S.all?1e9:40).forEach(function(d){
-  var n=daysLeft(d),due=n<=0;
-  h+='<div class="card"><div class="row"><b>'+esc(d.title)+'</b><span class="pill'+(due?" due":"")+'">'+(due?"Due now":"in "+n+"d")+'</span></div>'+
-  '<div class="mute">'+esc(d.cat)+' · confidence '+d.conf+'%</div>'+(d.why?'<div class="mute">“'+esc(d.why)+'”</div>':"")+
-  '<div class="mute" style="margin-top:8px">How did it turn out?</div><div class="opts">'+
+var STG=[7,30,180];
+function dueAt(d){return d.created+STG[d.stage]*DAY}
+function isDue(d){return d.stage<3&&Date.now()>=dueAt(d)}
+function dueCount(){return S.items.filter(isDue).length}
+function left(d){var n=Math.ceil((dueAt(d)-Date.now())/DAY);return n<=0?"today":n+"d"}
+var tt;function toast(m,l,fn){var e=$("toast");e.innerHTML=esc(m)+(l?'<button id="tb">'+esc(l)+'</button>':"");e.classList.add("on");if(l)$("tb").onclick=function(){fn();e.classList.remove("on")};clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},4500)}
+function LN(){try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications}catch(e){}}
+function nid(d){return d.id%2147483000}
+function cancelRem(d){var n=LN();if(n)try{n.cancel({notifications:[{id:nid(d)}]})}catch(e){}}
+function sched(d){
+ var n=LN();if(!S.rem||!n||d.stage>=3)return;
+ var at=new Date(dueAt(d));at.setHours(9,0,0,0);if(at<=Date.now())return;
+ try{n.cancel({notifications:[{id:nid(d)}]}).then(function(){return n.schedule({notifications:[{id:nid(d),title:"Time for a second look",body:'How is "'+d.title+'" going?',schedule:{at:at}}]})}).catch(function(){})}catch(e){}
+}
+async function toggleRem(){
+ var n=LN();
+ if(!S.rem){
+  if(!n){toast("Reminders work in the Android app");return}
+  var ok=false;try{var p=await n.checkPermissions();if(p.display!=="granted")p=await n.requestPermissions();ok=p.display==="granted"}catch(e){}
+  if(!ok){toast("Allow notifications in Android settings");return}
+  S.rem=true;S.items.forEach(sched);toast("Reminders on");
+ }else{S.rem=false;S.items.forEach(cancelRem);toast("Reminders off")}
+ try{localStorage.setItem("sl-rem",S.rem?"1":"0")}catch(e){}
+ render();
+}
+function card(d,m){
+ var col=d.outcome==="good"?"var(--good)":d.outcome==="mixed"?"var(--mid)":"var(--bad)";
+ var pill=m==="due"?'<span class="pill due">'+(d.stage?"Look again":"Due now")+'</span>':d.stage<3?'<span class="pill">next look in '+left(d)+'</span>':'';
+ var h='<div class="card"><div class="row"><b>'+(d.outcome?'<span class="dot" style="background:'+col+'"></span>':"")+esc(d.title)+'</b>'+pill+'</div>'+
+ '<div class="mute">'+esc(d.cat)+' · '+d.conf+'% confident · '+new Date(d.created).toLocaleDateString(undefined,{month:"short",day:"numeric"})+'</div>';
+ if(m!=="done"&&d.why)h+='<div class="mute">“'+esc(d.why)+'”</div>';
+ if(m==="done")h+='<div class="tip">💡 '+esc(d.tip||tipFor(d).next)+'</div>';
+ var open=m==="due"||(m==="soon"&&S.early[d.id]);
+ if(open)h+='<div class="mute" style="margin-top:8px">'+(d.stage?"How is it going now?":"How did it turn out?")+'</div><div class="opts">'+
   '<button class="btn sm" style="background:var(--good)" onclick="rate('+d.id+',\'good\')">Went well</button>'+
   '<button class="btn sm" style="background:var(--mid)" onclick="rate('+d.id+',\'mixed\')">Mixed</button>'+
-  '<button class="btn sm" style="background:var(--bad)" onclick="rate('+d.id+',\'bad\')">Went badly</button></div></div>';
- });
- if(done.length){h+="<h2>Reviewed</h2>";done.slice(0,S.all?1e9:25).forEach(function(d){
-  var col=d.outcome==="good"?"var(--good)":d.outcome==="mixed"?"var(--mid)":"var(--bad)";
-  h+='<div class="card"><div class="row"><span><span class="dot" style="background:'+col+'"></span>'+esc(d.title)+'</span><span class="mute">'+d.conf+'%</span></div></div>'});}
- if(!S.all&&(open.length>40||done.length>25))h+='<button class="btn ghost" onclick="S.all=true;render()">Show all</button>';
+  '<button class="btn sm" style="background:var(--bad)" onclick="rate('+d.id+',\'bad\')">Went badly</button></div>';
+ h+='<div class="row" style="margin-top:10px">'+(m==="soon"&&!open?'<button class="btn sm ghost" onclick="S.early['+d.id+']=1;render()">Review early</button>':'<span></span>')+'<a class="del" onclick="del('+d.id+')">Delete</a></div></div>';
  return h;
 }
-function rate(id,o){S.items.forEach(function(d){if(d.id===id)d.outcome=o});save();render()}
+function del(id){
+ var i=S.items.findIndex(function(d){return d.id===id});if(i<0)return;
+ var it=S.items.splice(i,1)[0];cancelRem(it);save();render();
+ toast("Decision deleted","Undo",function(){S.items.splice(i,0,it);save();sched(it);render()});
+}
+function viewCheck(){
+ var by=function(a,b){return dueAt(a)-dueAt(b)};
+ var due=S.items.filter(isDue).sort(by),soon=S.items.filter(function(d){return!d.outcome&&!isDue(d)}).sort(by);
+ var done=S.items.filter(function(d){return d.outcome&&!isDue(d)});
+ var h="";
+ if(!S.items.length)return'<div class="empty">Nothing here yet.<br>Log a decision and it will show up for review.</div>';
+ if(due.length){h+="<h2 style='margin-top:4px'>Time for a second look</h2>";due.forEach(function(d){h+=card(d,"due")})}
+ if(soon.length){h+="<h2>Coming up</h2>";soon.forEach(function(d){h+=card(d,"soon")})}
+ if(done.length){h+="<h2>Reviewed</h2>";done.slice(0,S.all?1e9:25).forEach(function(d){h+=card(d,"done")})}
+ if(!S.all&&done.length>25)h+='<button class="btn ghost" onclick="S.all=true;render()">Show all</button>';
+ return h;
+}
+function viewSettings(){
+ return'<h2 style="margin-top:4px">Settings</h2>'+
+ '<div class="card"><div class="row"><div><b>Check-in reminders</b><div class="mute">A notification at 9 AM when a look is due</div></div><button class="btn sm'+(S.rem?"":" ghost")+'" onclick="toggleRem()">'+(S.rem?"On":"Off")+'</button></div></div>'+
+ '<div class="card"><b>Backup</b><div class="mute">Export fills the box with your decisions (and copies them). To restore, paste a backup in the box and tap Import.</div><textarea id="bk" placeholder="Backup text"></textarea><div class="opts"><button class="btn sm" onclick="exp()">Export</button><button class="btn sm ghost" onclick="imp()">Import</button></div></div>'+
+ '<div class="card"><b>Data</b><div class="opts"><button class="btn sm ghost" onclick="sample()">Load sample data</button><button class="btn sm ghost" onclick="reset()">Clear all</button></div></div>'+
+ '<div class="card"><div class="row"><div><b>Second Look 1.1</b><div class="mute">Look back. Choose better.</div></div><button class="btn sm ghost" onclick="location.hash=\'#intro\';location.reload()">Replay intro</button></div></div>';
+}
+function exp(){var s=JSON.stringify(S.items);$("bk").value=s;try{navigator.clipboard.writeText(s).then(function(){toast("Copied to clipboard")},function(){toast("Select the text and copy it")})}catch(e){toast("Select the text and copy it")}}
+function imp(){
+ try{var a=JSON.parse($("bk").value),have={},n=0;if(!Array.isArray(a))throw 0;S.items.forEach(function(x){have[x.id]=1});
+  a.forEach(function(x){if(x&&x.id&&x.title&&!have[x.id]){if(x.stage==null)x.stage=x.outcome?1:0;S.items.push(x);sched(x);n++}});
+  S.items.sort(function(a,b){return b.created-a.created});save();render();toast("Imported "+n+" decision"+(n===1?"":"s"));
+ }catch(e){toast("That doesn't look like a backup")}
+}
+
+function avgOf(g){return{c:g.reduce(function(s,x){return s+x.conf},0)/g.length,h:g.reduce(function(s,x){return s+score(x.outcome)},0)/g.length*100}}
+function tipFor(d){
+ var head,body,next,cat=d.cat,c=d.conf;
+ if(d.outcome==="bad"){
+  if(c>=75){head="Overconfident call";body="You were "+c+"% sure and it didn't work out. That gap is the most useful thing to learn from.";}
+  else if(c<=45){head="Your doubt was right";body="You felt only "+c+"% confident and it went badly. Your gut was warning you.";}
+  else{head="A tough one";body="A bad outcome isn't always a bad decision. Separate what you couldn't control from what you missed.";}
+ }else if(d.outcome==="mixed"){head="Mixed result";body="Part of it worked and part didn't. Naming which part is where the learning is.";}
+ else if(c<=45){head="Better than you expected";body="You felt only "+c+"% confident and it went well. You may be underrating your own judgment.";}
+ else if(c>=75){head="Confidence earned";body="You were "+c+"% sure and it paid off. Note what made you confident so you can repeat it.";}
+ else{head="Solid decision";body="It went well and your confidence was about right.";}
+ var g=S.items.filter(function(x){return x.outcome&&x.cat===cat});
+ if(g.length>=3){
+  var a=avgOf(g),ac=Math.round(a.c),hr=Math.round(a.h);
+  if(a.c-a.h>15)next="In "+cat+" you average "+ac+"% confidence but only "+hr+"% success. Next time try around "+Math.round((ac+hr)/2)+"% and write one reason you could be wrong.";
+  else if(a.h-a.c>15)next="In "+cat+" you average "+ac+"% confidence but get "+hr+"% success. You can trust yourself more here.";
+  else next="Your "+cat+" calibration is steady ("+ac+"% vs "+hr+"%). Keep logging your reasoning.";
+ }else next=d.outcome==="good"?"Write down why this worked so you can reuse it.":d.outcome==="mixed"?"Before the next one, define what success looks like in one line.":"Before the next "+cat+" decision, write one reason it could fail.";
+ var rec=S.items.filter(function(x){return x.reviewedAt}).sort(function(x,y){return y.reviewedAt-x.reviewedAt}).slice(0,3);
+ if(rec.length===3&&rec.every(function(x){return x.outcome==="bad"}))next+=" You've had a few rough ones in a row, so sleep on big choices first.";
+ if(!d.why)next+=" Add your reasoning next time so you can tell luck from judgment.";
+ return{head:head,body:body,next:next,em:d.outcome==="good"?"✅":d.outcome==="mixed"?"🌓":"💡"};
+}
+function showSheet(d){
+ var t=tipFor(d),old=$("sheet");if(old)old.remove();
+ var el=document.createElement("div");el.id="sheet";
+ el.innerHTML='<div class="sh-bg"></div><div class="sh"><div class="em">'+t.em+'</div><h3>'+esc(t.head)+'</h3><p>'+esc(t.body)+'</p><div class="next"><b>Next time</b>'+esc(t.next)+'</div><button class="btn" id="shdone">Got it</button></div>';
+ document.body.appendChild(el);
+ var sh=el.querySelector(".sh"),bg=el.querySelector(".sh-bg");
+ function close(){
+  if(REDUCED){el.remove();return}
+  bg.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"});
+  sh.animate([{transform:"translate3d(0,0,0)",opacity:1},{transform:"translate3d(0,40px,0)",opacity:0}],{duration:240,easing:"ease-in",fill:"forwards"}).onfinish=function(){el.remove()};
+ }
+ $("shdone").onclick=close;bg.onclick=close;
+ if(!REDUCED){
+  bg.animate([{opacity:0},{opacity:1}],{duration:260});
+  sh.animate([{transform:"translate3d(0,60px,0) scale(.97)",opacity:0},{transform:"translate3d(0,0,0) scale(1)",opacity:1}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"});
+ }
+}
+function catHint(){
+ var el=$("hint");if(!el)return;
+ var cat=$("c").value,conf=+$("conf").value,g=S.items.filter(function(x){return x.outcome&&x.cat===cat});
+ if(g.length<2){el.textContent="";return}
+ var a=avgOf(g),m="💡 In "+cat+", your decisions work out about "+Math.round(a.h)+"% of the time.";
+ if(conf-a.h>15)m+=" "+conf+"% may be too confident.";else if(a.h-conf>15)m+=" You may be underrating this one.";
+ el.textContent=m;
+}
+function blind(r){
+ var best=null;
+ CATS.forEach(function(c){var g=r.filter(function(d){return d.cat===c});if(g.length<2)return;var a=avgOf(g),gap=a.c-a.h;if(!best||Math.abs(gap)>Math.abs(best.gap))best={c:c,gap:gap,a:a}});
+ var txt;
+ if(!best)txt="Review a couple more decisions in the same category to unlock personal suggestions.";
+ else if(best.gap>15)txt="Biggest blind spot: "+best.c+". You average "+Math.round(best.a.c)+"% confidence but succeed "+Math.round(best.a.h)+"% of the time. Slow down and list one risk before deciding.";
+ else if(best.gap<-15)txt="You're underconfident in "+best.c+": "+Math.round(best.a.c)+"% confidence vs "+Math.round(best.a.h)+"% success. Trust your instincts more there.";
+ else txt="No big blind spots yet. Your confidence matches your results. Keep logging your reasoning.";
+ return'<div class="card"><div class="mute">💡 Suggestion</div><p style="margin:6px 0 0">'+esc(txt)+'</p></div>';
+}
+function rate(id,o){
+ var f=null;S.items.forEach(function(d){if(d.id===id){d.outcome=o;d.stage=(d.stage||0)+1;d.reviewedAt=Date.now();f=d}});
+ if(f){f.tip=tipFor(f).next;delete S.early[id];cancelRem(f);sched(f)}
+ save();render();if(f)showSheet(f);
+}
 function viewInsights(){
  var r=S.items.filter(function(d){return d.outcome});
  if(r.length<1)return'<div class="empty">Review at least one decision to see your calibration.<br><br><button class="btn sm ghost" onclick="sample()">Load sample data</button></div>';
@@ -163,7 +296,7 @@ function viewInsights(){
  var h='<div class="card"><div class="mute">Calibration score</div><div class="big">'+cal+'</div><p>'+msg+'</p>'+
  '<div class="mute">Avg confidence '+Math.round(avg)+'%</div><div class="bar"><i style="width:'+avg+'%"></i></div>'+
  '<div class="mute">Actual success rate '+Math.round(hit)+'%</div><div class="bar"><i class="b" style="width:'+hit+'%"></i></div>'+
- '<div class="mute">Based on '+r.length+' reviewed decision'+(r.length>1?"s":"")+'</div></div><h2>By category</h2>';
+ '<div class="mute">Based on '+r.length+' reviewed decision'+(r.length>1?"s":"")+'</div></div>'+blind(r)+'<h2>By category</h2>';
  CATS.forEach(function(c){
   var g=r.filter(function(d){return d.cat===c});if(!g.length)return;
   var a=g.reduce(function(s,d){return s+d.conf},0)/g.length,b=g.reduce(function(s,d){return s+score(d.outcome)},0)/g.length*100;
@@ -175,14 +308,14 @@ function viewInsights(){
 }
 function sample(){
  var n=Date.now(),L=[["Buy a used car","Money",85,"bad",30],["Switch teams at work","Career",70,"good",40],["Lend money to a friend","Money",80,"bad",60],["Say yes to the move","People",60,"good",50],["Start morning runs","Health",75,"mixed",35],["Take freelance project","Career",65,"good",25],["Invest in a friend's startup","Money",90,"mixed",70],["Book a big vacation","Other",80,"good",20]];
- L.forEach(function(x,i){S.items.push({id:n+i,title:x[0],why:"",cat:x[1],conf:x[2],outcome:x[3],created:n-x[4]*DAY})});
+ L.forEach(function(x,i){S.items.push({id:n+i,title:x[0],why:"",cat:x[1],conf:x[2],outcome:x[3],stage:1,created:n-x[4]*DAY})});
  save();S.tab="insights";render();
 }
-function reset(){if(confirm("Delete all decisions?")){S.items=[];save();render()}}
-var TABS=["log","checkins","insights"],drag=null,bar=$("bar"),ind=$("ind");
+function reset(){if(confirm("Delete all decisions?")){S.items.forEach(cancelRem);S.items=[];save();render()}}
+var TABS=["log","checkins","insights","settings"],drag=null,bar=$("bar"),ind=$("ind");
 var A={x:0,v:0,t:0,sx:1,sy:1,vx:0,vy:0,tx:1,ty:1,run:false,last:0,init:false};
 var REDUCED=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function tabW(){return(bar.clientWidth-12)/3}
+function tabW(){return(bar.clientWidth-12)/TABS.length}
 function draw(){ind.style.transform="translate3d("+A.x.toFixed(2)+"px,0,0) scale("+A.sx.toFixed(4)+","+A.sy.toFixed(4)+")"}
 function tick(now){
  var dt=Math.min((now-A.last)/1000,1/20);A.last=now;
@@ -218,7 +351,7 @@ function go(t){
  });
 }
 function dragMove(e){
- var w=drag.w,x=e.clientX-drag.left-6-w/2;x=Math.max(0,Math.min(2*w,x));
+ var w=drag.w,x=e.clientX-drag.left-6-w/2;x=Math.max(0,Math.min((TABS.length-1)*w,x));
  A.t=x;kick();
  var i=Math.round(x/w);
  if(i!==drag.i){drag.i=i;document.querySelectorAll("#bar button").forEach(function(b,k){b.classList.toggle("on",k===i)});if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
@@ -231,7 +364,7 @@ bar.addEventListener("pointerdown",function(e){
 bar.addEventListener("pointermove",function(e){if(drag)dragMove(e)});
 function endDrag(){
  if(!drag)return;
- var w=tabW(),i=Math.max(0,Math.min(2,Math.round((A.x+A.v*.1)/w)));
+ var w=tabW(),i=Math.max(0,Math.min(TABS.length-1,Math.round((A.x+A.v*.1)/w)));
  drag=null;A.tx=1;A.ty=1;
  go(TABS[i]);placeInd();kick();
  document.querySelectorAll("#bar button").forEach(function(b,k){b.classList.toggle("on",TABS[k]===S.tab)});
@@ -244,7 +377,9 @@ load();render();
 
 (function(){
  var sp=document.getElementById("splash");if(!sp)return;
- if(REDUCED){sp.remove();return}
+ var seen=0;try{seen=localStorage.getItem("sl-seen")&&location.hash!=="#intro"}catch(e){}
+ if(REDUCED||seen){sp.remove();return}
+ try{localStorage.setItem("sl-seen","1")}catch(e){}
  var done=false;
  function endSplash(){
   if(done)return;done=true;sp.classList.add("out");
@@ -255,6 +390,11 @@ load();render();
  setTimeout(endSplash,4600);
  sp.addEventListener("click",endSplash);
 })();
+
+function applyInsets(){
+ try{if(window.AndroidInsets){var p=String(window.AndroidInsets.get()).split(","),r=document.documentElement.style;r.setProperty("--sat",p[0]+"px");r.setProperty("--sab",p[1]+"px");placeInd(true)}}catch(e){}
+}
+window.__applyInsets=applyInsets;applyInsets();
 </script>
 </body>
 </html>
