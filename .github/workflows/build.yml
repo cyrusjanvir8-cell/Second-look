@@ -37,6 +37,8 @@ jobs:
 
       - name: Add app icon
         run: |
+          if [ -f app-icons.zip ]; then unzip -o app-icons.zip; fi
+          if [ ! -f icon-48.png ]; then echo "Icon files not found - keeping the default icon"; exit 0; fi
           R=android/app/src/main/res
           for p in "mdpi 48 108" "hdpi 72 162" "xhdpi 96 216" "xxhdpi 144 324" "xxxhdpi 192 432"; do
             set -- $p
