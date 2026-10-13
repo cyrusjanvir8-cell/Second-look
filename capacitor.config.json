@@ -1,0 +1,7 @@
+{
+  "appId": "com.secondlook.app",
+  "appName": "Second Look",
+  "webDir": "www",
+  "backgroundColor": "#12112a",
+  "server": { "androidScheme": "https" }
+}
