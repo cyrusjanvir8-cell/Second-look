@@ -3,6 +3,9 @@ name: Build APK
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -54,16 +57,55 @@ jobs:
 
       - run: npx cap sync android
 
+      # Every build must be signed with the SAME key, otherwise Android refuses to
+      # install it over the previous version. Gradle signs debug builds with
+      # ~/.android/debug.keystore, so we put our permanent key there.
+      - name: Use the permanent signing key
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Using keystore from the KEYSTORE_BASE64 secret"
+          else
+            cp signing/debug.keystore ~/.android/debug.keystore
+            echo "Using signing/debug.keystore from the repo"
+          fi
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -E "Alias name|SHA256"
+
       - name: Build debug APK
+        id: build
         working-directory: android
         run: |
           chmod +x gradlew
           V=$(node -p "require('../package.json').version")
-          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"$V\"/" app/build.gradle
+          # versionCode must always go up; the offset keeps it above the 1.0/1.1 builds
+          CODE=$(( ${{ github.run_number }} + 100 ))
+          sed -i "s/versionCode 1/versionCode $CODE/; s/versionName \"1.0\"/versionName \"$V\"/" app/build.gradle
           grep -E "versionCode|versionName" app/build.gradle
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/second-look-$V.apk
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Show the APK signature
+        continue-on-error: true
+        run: |
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort | tail -1)
+          $APKSIGNER verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA-256|Signer"
 
       - uses: actions/upload-artifact@v4
         with:
           name: second-look-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/second-look-${{ steps.build.outputs.v }}.apk
+
+      # Also publish the APK as a release so it can be downloaded straight on the phone
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.build.outputs.v }}
+          gh release create "v$V-build${{ github.run_number }}" \
+            "android/app/build/outputs/apk/debug/second-look-$V.apk" \
+            --title "Second Look $V (build ${{ github.run_number }})" \
+            --notes "Install over the existing app. Your decisions are kept."
