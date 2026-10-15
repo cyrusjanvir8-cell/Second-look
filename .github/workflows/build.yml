@@ -35,7 +35,7 @@ jobs:
 
       - name: Allow notifications
         run: |
-          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n <application#' android/app/src/main/AndroidManifest.xml
           grep -c POST_NOTIFICATIONS android/app/src/main/AndroidManifest.xml
 
       - name: Add app icon
@@ -68,9 +68,15 @@ jobs:
           if [ -n "$KS_B64" ]; then
             echo "$KS_B64" | base64 -d > ~/.android/debug.keystore
             echo "Using keystore from the KEYSTORE_BASE64 secret"
-          else
+          elif [ -f debug.keystore ]; then
+            cp debug.keystore ~/.android/debug.keystore
+            echo "Using debug.keystore from the repo root"
+          elif [ -f signing/debug.keystore ]; then
             cp signing/debug.keystore ~/.android/debug.keystore
-            echo "Using signing/debug.keystore from the repo"
+            echo "Using signing/debug.keystore"
+          else
+            echo "::error::debug.keystore not found. Upload it to the main folder of the repo (next to package.json)."
+            exit 1
           fi
           keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -E "Alias name|SHA256"
 
