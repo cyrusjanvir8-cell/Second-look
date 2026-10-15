@@ -74,17 +74,18 @@ nav button:active{opacity:.7}
 
 #sheet{position:fixed;inset:0;z-index:60}
 #sheet .sh-bg{position:absolute;inset:0;background:rgba(6,8,28,.5)}
-#sheet .sh{position:absolute;left:14px;right:14px;max-width:492px;margin:0 auto;bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 16px);border-radius:30px;padding:20px 18px 16px;background:linear-gradient(180deg,var(--glass2),var(--glass)),var(--bg2);border:1px solid var(--edge);box-shadow:0 14px 40px var(--shade),inset 0 1px 0 rgba(255,255,255,.6);will-change:transform,opacity}
+#sheet .sh{position:absolute;left:14px;right:14px;max-width:492px;margin:0 auto;bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 16px);border-radius:30px;padding:20px 18px 16px;background:linear-gradient(180deg,var(--glass2),var(--glass)),var(--bg2);border:1px solid var(--edge);box-shadow:0 14px 40px var(--shade),inset 0 1px 0 rgba(255,255,255,.6);will-change:transform,opacity;max-height:calc(100% - 32px);overflow-y:auto;overscroll-behavior:contain}
 .sh .em{font-size:30px;line-height:1}
 .sh h3{margin:8px 0 4px;font-size:20px;letter-spacing:-.01em}
 .sh p{margin:0 0 10px;color:var(--mute)}
 .sh .next{background:var(--field);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;margin:10px 0 2px;font-size:15px}
 .sh .next b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pri);margin-bottom:4px}
 .tip{margin-top:8px;font-size:13px;color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 92px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--bg2);border:1px solid var(--edge);box-shadow:0 8px 24px var(--shade);padding:11px 18px;border-radius:99px;z-index:20;font-size:14px;max-width:90vw;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 92px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--bg2);border:1px solid var(--edge);box-shadow:0 8px 24px var(--shade);padding:11px 18px;border-radius:99px;z-index:70;font-size:14px;max-width:90vw;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{background:none;border:0;color:var(--pri);font:inherit;font-weight:700;margin-left:10px}
 .bd{display:inline-block;min-width:16px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;line-height:16px}
+.acts{display:flex;gap:16px}
 .del{background:none;border:0;padding:8px 0;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;cursor:pointer}
 </style>
 </head>
@@ -121,7 +122,7 @@ nav button:active{opacity:.7}
 </div></nav>
 <script>
 var KEY="secondlook-v1",DAY=864e5,CATS=["Money","Career","People","Health","Other"];
-var S={items:[],tab:"log",early:{},rem:false,all:false,draft:newDraft()};
+var S={items:[],tab:"log",early:{},rem:false,hour:9,all:false,draft:newDraft()};
 function newDraft(){return{t:"",w:"",c:"Money",conf:70}}
 function saveDraft(){try{localStorage.setItem("sl-draft",JSON.stringify(S.draft))}catch(e){}}
 function clean(x){
@@ -136,6 +137,7 @@ function clean(x){
  var d={id:id,title:t,why:String(x.why==null?"":x.why).slice(0,1000),cat:CATS.indexOf(x.cat)>=0?x.cat:"Other",conf:cf,created:cr,outcome:o,stage:st};
  var ra=Number(x.reviewedAt);if(ra&&isFinite(ra))d.reviewedAt=ra;
  if(typeof x.tip==="string")d.tip=x.tip.slice(0,400);
+ if(typeof x.note==="string"&&x.note.trim())d.note=x.note.trim().slice(0,500);
  return d;
 }
 function load(){
@@ -146,6 +148,7 @@ function load(){
    catch(e){try{localStorage.setItem(KEY+"-corrupt",r)}catch(_){}}
   }
   S.rem=localStorage.getItem("sl-rem")==="1";
+  S.hour=Math.max(5,Math.min(22,parseInt(localStorage.getItem("sl-hour"),10)||9));
   var dr=localStorage.getItem("sl-draft");
   if(dr){var p=JSON.parse(dr);if(p&&typeof p==="object")S.draft={t:String(p.t||"").slice(0,200),w:String(p.w||"").slice(0,1000),c:CATS.indexOf(p.c)>=0?p.c:"Money",conf:Math.max(0,Math.min(100,+p.conf||70))}}
  }catch(e){}
@@ -199,8 +202,15 @@ function nid(d){return d.id%2147483000}
 function cancelRem(d){var n=LN();if(n)try{n.cancel({notifications:[{id:nid(d)}]})}catch(e){}}
 function sched(d){
  var n=LN();if(!S.rem||!n||d.stage>=3)return;
- var at=new Date(dueAt(d));at.setHours(9,0,0,0);if(at<=Date.now())return;
+ var at=new Date(dueAt(d));at.setHours(S.hour,0,0,0);if(at<=Date.now())return;
  try{n.cancel({notifications:[{id:nid(d)}]}).then(function(){return n.schedule({notifications:[{id:nid(d),title:"Time for a second look",body:'How is "'+d.title+'" going?',schedule:{at:at}}]})}).catch(function(){})}catch(e){}
+}
+function hourLabel(h){return(h%12||12)+(h<12?" AM":" PM")}
+function hourOpts(){var o="",h;for(h=6;h<=21;h++)o+='<option value="'+h+'"'+(h===S.hour?" selected":"")+'>'+hourLabel(h)+'</option>';return o}
+function setHour(v){
+ S.hour=Math.max(5,Math.min(22,parseInt(v,10)||9));
+ try{localStorage.setItem("sl-hour",String(S.hour))}catch(e){}
+ if(S.rem){S.items.forEach(sched);toast("Reminders at "+hourLabel(S.hour))}
 }
 async function toggleRem(){
  var n=LN();
@@ -220,12 +230,13 @@ function card(d,m){
  '<div class="mute">'+esc(d.cat)+' · '+d.conf+'% confident · '+new Date(d.created).toLocaleDateString(undefined,{month:"short",day:"numeric"})+'</div>';
  if(m!=="done"&&d.why)h+='<div class="mute">“'+esc(d.why)+'”</div>';
  if(m==="done")h+='<div class="tip">💡 '+esc(d.tip||tipFor(d).next)+'</div>';
+ if(d.note)h+='<div class="tip">📝 '+esc(d.note)+'</div>';
  var early=m==="soon"||(m==="done"&&d.stage<3),open=m==="due"||(early&&S.early[d.id]);
  if(open)h+='<div class="mute" style="margin-top:8px">'+(d.stage?"How is it going now?":"How did it turn out?")+'</div><div class="opts">'+
   '<button class="btn sm" style="background:var(--good)" onclick="rate('+d.id+',\'good\')">Went well</button>'+
   '<button class="btn sm" style="background:var(--mid)" onclick="rate('+d.id+',\'mixed\')">Mixed</button>'+
   '<button class="btn sm" style="background:var(--bad)" onclick="rate('+d.id+',\'bad\')">Went badly</button></div>';
- h+='<div class="row" style="margin-top:10px">'+(early&&!open?'<button class="btn sm ghost" onclick="S.early['+d.id+']=1;flip(render)">Review early</button>':'<span></span>')+'<button class="del" onclick="del('+d.id+')">Delete</button></div></div>';
+ h+='<div class="row" style="margin-top:10px">'+(early&&!open?'<button class="btn sm ghost" onclick="S.early['+d.id+']=1;flip(render)">Review early</button>':'<span></span>')+'<span class="acts"><button class="del" onclick="edit('+d.id+')">Edit</button><button class="del" onclick="del('+d.id+')">Delete</button></span></div></div>';
  return h;
 }
 function del(id){
@@ -247,11 +258,11 @@ function viewCheck(){
 }
 function viewSettings(){
  return'<h2 style="margin-top:4px">Settings</h2>'+
- '<div class="card"><div class="row"><div><b>Check-in reminders</b><div class="mute">A notification at 9 AM when a look is due</div></div><button class="btn sm'+(S.rem?"":" ghost")+'" onclick="toggleRem()">'+(S.rem?"On":"Off")+'</button></div></div>'+
+ '<div class="card"><div class="row"><div><b>Check-in reminders</b><div class="mute">A notification when a look is due</div></div><button class="btn sm'+(S.rem?"":" ghost")+'" onclick="toggleRem()">'+(S.rem?"On":"Off")+'</button></div><label>Reminder time</label><select id="hr" onchange="setHour(this.value)">'+hourOpts()+'</select></div>'+
  '<div class="card"><b>Backup</b><div class="mute">Export fills the box with your decisions (and copies them). To restore, paste a backup in the box and tap Import.</div><textarea id="bk" placeholder="Backup text"></textarea><div class="opts"><button class="btn sm" onclick="exp()">Export</button><button class="btn sm ghost" onclick="imp()">Import</button></div></div>'+
  '<div class="card"><b>Display</b><div class="mute" id="fps">Measuring smoothness…</div></div>'+
  '<div class="card"><b>Data</b><div class="opts"><button class="btn sm ghost" onclick="sample()">Load sample data</button><button class="btn sm ghost" onclick="reset()">Clear all</button></div></div>'+
- '<div class="card"><div class="row"><div><b>Second Look 1.2</b><div class="mute">Look back. Choose better.</div></div><button class="btn sm ghost" onclick="try{localStorage.removeItem(\'sl-seen\')}catch(e){}location.reload()">Replay intro</button></div></div>';
+ '<div class="card"><div class="row"><div><b>Second Look 1.3</b><div class="mute">Look back. Choose better.</div></div><button class="btn sm ghost" onclick="try{localStorage.removeItem(\'sl-seen\')}catch(e){}location.reload()">Replay intro</button></div></div>';
 }
 function exp(){var s=JSON.stringify(S.items);$("bk").value=s;try{navigator.clipboard.writeText(s).then(function(){toast("Copied to clipboard")},function(){toast("Select the text and copy it")})}catch(e){toast("Select the text and copy it")}}
 function imp(){
@@ -285,26 +296,52 @@ function tipFor(d){
  return{head:head,body:body,next:next,em:d.outcome==="good"?"✅":d.outcome==="mixed"?"🌓":"💡"};
 }
 var sheetHist=false;
-function showSheet(d){
- var t=tipFor(d),old=$("sheet");if(old)old.remove();
+function openSheet(inner,mount,onClose){
+ var old=$("sheet");if(old)old.remove();
  var el=document.createElement("div");el.id="sheet";
- el.innerHTML='<div class="sh-bg"></div><div class="sh"><div class="em">'+t.em+'</div><h3>'+esc(t.head)+'</h3><p>'+esc(t.body)+'</p><div class="next"><b>Next time</b>'+esc(t.next)+'</div><button class="btn" id="shdone">Got it</button></div>';
+ el.innerHTML='<div class="sh-bg"></div><div class="sh">'+inner+'</div>';
  document.body.appendChild(el);
  var sh=el.querySelector(".sh"),bg=el.querySelector(".sh-bg"),closed=false;
  function finish(){
   if(closed)return;closed=true;
+  if(onClose)try{onClose()}catch(e){}
   if(REDUCED){el.remove();return}
   bg.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"});
   sh.animate([{transform:"translate3d(0,0,0)",opacity:1},{transform:"translate3d(0,40px,0)",opacity:0}],{duration:240,easing:"ease-in",fill:"forwards"}).onfinish=function(){el.remove()};
  }
  el._finish=finish;
  function close(){if(sheetHist)history.back();else finish()}
- $("shdone").onclick=close;bg.onclick=close;
+ bg.onclick=close;
+ if(mount)mount(close);
  if(!sheetHist){try{history.pushState({sheet:1},"");sheetHist=true}catch(e){}}
  if(!REDUCED){
   bg.animate([{opacity:0},{opacity:1}],{duration:260});
   sh.animate([{transform:"translate3d(0,60px,0) scale(.97)",opacity:0},{transform:"translate3d(0,0,0) scale(1)",opacity:1}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"});
  }
+}
+function showSheet(d){
+ var t=tipFor(d);
+ openSheet('<div class="em">'+t.em+'</div><h3>'+esc(t.head)+'</h3><p>'+esc(t.body)+'</p><div class="next"><b>Next time</b>'+esc(t.next)+'</div>'+
+  '<label>What did you learn? (optional)</label><textarea id="lnote" maxlength="500" placeholder="One line you want to remember"></textarea><button class="btn" id="shdone">Got it</button>',
+  function(close){$("lnote").value=d.note||"";$("shdone").onclick=close},
+  function(){var v=$("lnote");if(!v)return;var n=v.value.trim();if(n!==(d.note||"")){if(n)d.note=n;else delete d.note;save();render()}});
+}
+function edit(id){
+ var d=S.items.find(function(x){return x.id===id});if(!d)return;
+ var opts=CATS.map(function(c){return"<option"+(c===d.cat?" selected":"")+">"+c+"</option>"}).join("");
+ openSheet('<h3 style="margin-top:0">Edit decision</h3><label>What are you deciding?</label><input type="text" id="et" maxlength="200" autocomplete="off">'+
+  '<label>Why this choice?</label><textarea id="ew" maxlength="1000"></textarea><label>Category</label><select id="ec">'+opts+'</select>'+
+  '<label>Confidence when you decided <b id="ecv"></b></label><input type="range" id="econf" min="0" max="100"><button class="btn" id="esave">Save changes</button>',
+  function(close){
+   $("et").value=d.title;$("ew").value=d.why||"";$("econf").value=d.conf;$("ecv").textContent=d.conf+"%";
+   $("econf").oninput=function(){$("ecv").textContent=this.value+"%"};
+   $("esave").onclick=function(){
+    var t=$("et").value.trim();if(!t){$("et").focus();toast("A decision needs a title");return}
+    d.title=t;d.why=$("ew").value.trim();d.cat=$("ec").value;d.conf=+$("econf").value;
+    if(d.outcome)d.tip=tipFor(d).next;
+    save();sched(d);close();render();toast("Saved");
+   };
+  });
 }
 window.addEventListener("popstate",function(){sheetHist=false;var el=$("sheet");if(el&&el._finish)el._finish()});
 function catHint(){
@@ -330,6 +367,15 @@ function rate(id,o){
  if(f){f.tip=tipFor(f).next;delete S.early[id];cancelRem(f);sched(f)}
  save();flip(render);if(f)showSheet(f);
 }
+function byConf(r){
+ var B=[["Low confidence (0-39%)",0,39],["Medium (40-69%)",40,69],["High confidence (70-100%)",70,100]],h="",any=0;
+ B.forEach(function(b){
+  var g=r.filter(function(d){return d.conf>=b[1]&&d.conf<=b[2]});if(!g.length)return;any++;
+  var hit=g.reduce(function(s,d){return s+score(d.outcome)},0)/g.length*100;
+  h+='<div class="row" style="margin-top:10px"><b>'+b[0]+'</b><span class="mute">'+g.length+' reviewed</span></div><div class="mute">Worked out '+Math.round(hit)+'% of the time</div><div class="bar"><i class="b" style="width:'+hit+'%"></i></div>';
+ });
+ return any>1?'<h2>By confidence level</h2><div class="card" style="padding-top:6px">'+h+'</div>':"";
+}
 function viewInsights(){
  var r=S.items.filter(function(d){return d.outcome});
  if(r.length<1)return'<div class="empty">Review at least one decision to see your calibration.<br><br><button class="btn sm ghost" onclick="sample()">Load sample data</button></div>';
@@ -340,7 +386,7 @@ function viewInsights(){
  var h='<div class="card"><div class="mute">Calibration score</div><div class="big">'+cal+'</div><p>'+msg+'</p>'+
  '<div class="mute">Avg confidence '+Math.round(avg)+'%</div><div class="bar"><i style="width:'+avg+'%"></i></div>'+
  '<div class="mute">Actual success rate '+Math.round(hit)+'%</div><div class="bar"><i class="b" style="width:'+hit+'%"></i></div>'+
- '<div class="mute">Based on '+r.length+' reviewed decision'+(r.length>1?"s":"")+'</div></div>'+blind(r)+'<h2>By category</h2>';
+ '<div class="mute">Based on '+r.length+' reviewed decision'+(r.length>1?"s":"")+'</div></div>'+blind(r)+byConf(r)+'<h2>By category</h2>';
  CATS.forEach(function(c){
   var g=r.filter(function(d){return d.cat===c});if(!g.length)return;
   var a=g.reduce(function(s,d){return s+d.conf},0)/g.length,b=g.reduce(function(s,d){return s+score(d.outcome)},0)/g.length*100;
